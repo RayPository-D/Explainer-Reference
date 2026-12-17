@@ -6,6 +6,8 @@ icons around a logo) so that they never jump or flicker as they move. Like
 not from a reference clip. Here they come from a 10 s, 1920×1080, 30 fps explainer in which a globe
 rises up, two orbit rings spin around it, and eight papers ride the rings.
 
+![Papers orbit the globe; the stacked pair keeps its order and papers slide behind the globe's edge](previews/depth-layering-orbit.gif)
+
 A flat SVG has no real depth: each object is simply drawn above or below the others. So every change
 of drawing order is a **hard cut**: it happens between two frames, with no motion in between. The
 rules below are about making those cuts invisible.

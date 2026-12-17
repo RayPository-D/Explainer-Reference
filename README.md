@@ -125,11 +125,19 @@ character for a 10 s explainer, i.e. the things that only show up once your own 
   (~5% of the face width), and the near fringe covers the cheek while the outer hair outline stays fixed.
 - **One gesture per pose.** A ta-da uses both arms symmetrically, not one arm up and one arm out.
 
+![Character rig: talking mouth as one connected smile](previews/character-rig-talking-mouth.gif)
+
+- **A talking mouth is one connected smile.** The lower lip bends down with its corners pinned to
+  the upper lip, and white teeth fill the opening. Stretching the closed lips, or dropping the lower
+  lip as a separate piece, doesn't read as a real mouth.
+
 Full breakdown: [Character Rig Logic](Character%20Rig%20Logic.md)
 
 ### Depth layering (learned in production)
 
 Also from production, not a clip: papers orbiting a globe in a 10 s explainer.
+
+![Depth layering: papers orbit and slide behind the globe without popping](previews/depth-layering-orbit.gif)
 
 - **Never sort by live depth.** Two stacked papers on the same orbit swapped places in one frame when
   their depths crossed. Each object keeps its paint order from the drawing; depth only decides which
@@ -151,7 +159,8 @@ For every topic `<Name>`:
 - `previews/*.gif`: short looping cuts of the moments described above
 
 `Character Rig Logic.md` and `Depth Layering Logic.md` are the exceptions: they come from production
-corrections, not clips, so they have no `.mp4` or frame sheets.
+corrections, not clips, so they have no `.mp4` or frame sheets. Their preview GIFs are cut from the
+corrected animation instead, and every new production rule gets one.
 
 ## How to use
 

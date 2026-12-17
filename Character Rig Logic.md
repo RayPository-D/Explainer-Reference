@@ -117,6 +117,37 @@ Each arm made sense on its own, but together they read as "raising a hand in cla
 
 ---
 
+## 5. Talking mouth: one connected smile
+
+![Talking mouth: lower lip bends, teeth fill the opening](previews/character-rig-talking-mouth.gif)
+
+**What looked wrong (two rounds):**
+
+1. The drawn closed lips were just **stretched taller and squeezed narrower** in time with the
+   syllables. That reads as wobbling lips, not as talking.
+2. The lower lip was then **moved down as a separate piece**, with a dark mouth and a band of teeth
+   in the gap. Skin showed at the corners and the lips came apart: "not realistic and believable".
+
+**What fixed it:** the mouth stays **one red shape** and opens like a smile.
+
+| Part | What it does |
+|---|---|
+| Upper lip | stays exactly as drawn |
+| Lower lip | **bends** down in the middle; its corners stay **pinned** to the upper lip's corners (weight 1 at the centre, 0 at the corners) |
+| Opening | filled entirely with **white teeth**, from the upper lip's bottom edge to the lower lip's top edge. No dark mouth and no skin gap |
+| Closed-mouth line | fades out over the first ~2.5 px of opening, and back in as the mouth closes |
+| Chin crease | moves down with the jaw (~85% of the lip drop), so the lip never covers it |
+
+- **Subtle:** at most **~7 px** of drop on a **42 px-wide** mouth (~17%).
+- **Syllables:** open and close at ~4.3 per second, with some full closes, and vary the size slowly
+  for louder and softer phrases. Use **√(syllable)** for the opening so mid syllables still read as
+  open while the peak stays small.
+- **Tuck the teeth under the lips:** extend the teeth ~1 px under each lip edge, so no skin line can
+  show where they meet.
+- **Follow the head turn:** the bent lip and the teeth go through the same 3/4 warp as the other features.
+
+---
+
 ## Rules (use these when animating)
 
 1. **Pivot = the center of the drawn joint's end cap**, measured from the path, never placed by eye.
@@ -136,6 +167,9 @@ Each arm made sense on its own, but together they read as "raising a hand in cla
 9. **One clear gesture per pose.** Celebrations and presentations are symmetric and both arms move
    together; hands stay clear of UI.
 10. **Before exporting, check every joint at its tightest bend** and every pose as a silhouette.
+11. **A talking mouth is one connected smile:** the upper lip stays, the lower lip bends down with its
+    corners pinned, white teeth fill the opening (no dark gap, no separated lips), the seam line fades
+    out, and the chin crease moves with the jaw. Never just stretch the closed lips.
 
 ### Prompt snippet for Claude
 > Rig the flat character with pivots measured from the artwork: each pivot is the center of the
@@ -149,3 +183,7 @@ Each arm made sense on its own, but together they read as "raising a hand in cla
 > foreshorten to 0 at the far edge, the chin swings ~5%, the parting moves ~11%, the near fringe
 > covers the cheek, the outer hair outline stays fixed, and the near glasses arm hides. Make every
 > pose one readable, symmetric gesture, and check all joints at their tightest bend before export.
+> When she talks, keep the mouth one connected smile: the upper lip stays as drawn, the lower lip
+> bends down in the middle (up to ~17% of the mouth width) with its corners pinned to the upper lip,
+> white teeth fill the whole opening with no dark gap, the closed-mouth line fades out, and the chin
+> crease moves down with the jaw. Drive it with √(syllable) at ~4.3 syllables per second.
