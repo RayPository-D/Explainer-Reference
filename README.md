@@ -127,6 +127,19 @@ character for a 10 s explainer, i.e. the things that only show up once your own 
 
 Full breakdown: [Character Rig Logic](Character%20Rig%20Logic.md)
 
+### Depth layering (learned in production)
+
+Also from production, not a clip: papers orbiting a globe in a 10 s explainer.
+
+- **Never sort by live depth.** Two stacked papers on the same orbit swapped places in one frame when
+  their depths crossed. Each object keeps its paint order from the drawing; depth only decides which
+  side of the globe it is on.
+- **Going behind is a gradual move, not a cut.** The globe's edge sweeps across the paper (a clip that
+  grows with depth) instead of the paper vanishing in one frame.
+- **Thin orbit lines go under everything that rides them,** so they never pop over a passing object.
+
+Full breakdown: [Depth Layering Logic](Depth%20Layering%20Logic.md)
+
 ## File layout
 
 For every topic `<Name>`:
@@ -137,8 +150,8 @@ For every topic `<Name>`:
   hundredths of a second)
 - `previews/*.gif`: short looping cuts of the moments described above
 
-`Character Rig Logic.md` is the exception: it comes from production corrections, not a clip, so it
-has no `.mp4` or frame sheets.
+`Character Rig Logic.md` and `Depth Layering Logic.md` are the exceptions: they come from production
+corrections, not clips, so they have no `.mp4` or frame sheets.
 
 ## How to use
 
