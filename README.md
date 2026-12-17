@@ -131,6 +131,12 @@ character, i.e. the things that only show up once your own drawing starts moving
   the upper lip, and white teeth fill the opening. Stretching the closed lips, or dropping the lower
   lip as a separate piece, doesn't read as a real mouth.
 
+![Character rig: a stiff arm swing vs. a raise with drag and a soft settle](previews/character-rig-fluid-raise.gif)
+
+- **A big arm raise flows instead of snapping.** A small dip first, a slower slow-in sweep, the elbow
+  and then the wrist landing later than the shoulder so the hand drags up, an overshoot that grows
+  toward the fingertips, two shrinking settle swings, and a gentle sway after, so the arm never freezes.
+
 Full breakdown: [Character Rig Logic](Character%20Rig%20Logic.md)
 
 ### Depth layering (learned in production)

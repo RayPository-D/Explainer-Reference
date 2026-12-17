@@ -150,6 +150,43 @@ lower lip shape).
 
 ---
 
+## 6. A big arm raise flows: drag, follow-through, soft settle
+
+![Arm raise: one stiff swing vs. drag and soft settle](previews/character-rig-fluid-raise.gif)
+
+This applies to any large limb move where the forearm swings through a big angle (~90° or more), for
+example lifting a hanging arm into a presenting pose.
+
+**What looked wrong:** the arm came up "snappy and stiff". It swung up in ~0.4 s with an ease that
+starts at full speed, the elbow and wrist were only 1–3 frames behind the shoulder, so the whole arm
+moved like one rigid stick, and it stopped dead on the pose and then froze.
+
+**What fixed it:** the same pose, the same end point, but each joint moves on its own beat.
+
+| Phase | What happens | Example values (30 fps) |
+|---|---|---|
+| Anticipation | the shoulder dips the *opposite* way before the lift | ~2–3° over ~0.2 s |
+| Sweep | a slow start, then a smooth ease out; about **twice** as long as the snappy version | ~0.7–0.8 s for a ~110° forearm swing, `cubic-bezier(0.45, 0, 0.25, 1)` |
+| Overlap | each joint starts and lands later than its parent | elbow ~2–3 frames (0.08 s), wrist ~5 frames (0.16 s) behind the shoulder |
+| Drag | while the forearm swings up, the hand trails and bends back the other way | it falls out of the lag above; add a few degrees of extra bend if needed |
+| Follow-through | the joints pass the pose, the hand furthest | overshoot ~4° shoulder, ~7° elbow, ~9° wrist |
+| Settle | 2 smaller swings back, each ~⅓ of the last, ~0.3 s apart | at rest ~0.8 s after arriving |
+| Alive hold | it never locks; a slow sway runs down the chain, each joint a little later | 1–2° per joint, phase offset ~0.25 s per joint |
+
+- **The ease is what makes it snappy.** An ease that leaves at full speed (`cubic-bezier(0.2, 0.8, …)`)
+  on a big rotation reads as a jerk. Use it for small, quick moves, not for a whole-arm raise.
+- **Lag is what makes it fluid.** With 1–3 frames between joints the arm moves as one block; with
+  ~2–3 frames per joint *down the chain* (elbow, then wrist ~twice as late) it bends like an arm.
+- **The tip overshoots most and settles last,** because it rides on every rotation above it
+  (see [Joint Motion Logic](Joint%20Motion%20Logic.md), "the end of the chain travels furthest").
+- **React to what the hand presents.** When something appears at the hand (a bubble, a prop), lift
+  the palm 2–3° to "receive" it, spread over the same joints with the same lag.
+- **Check it with the tip's speed.** Plot how far the fingertip moves each frame. A fluid raise gives
+  one smooth hump (a dip just before it for the anticipation) and small wiggles in the settle. A snap
+  shows a jump to top speed in 1–2 frames and then a flat zero.
+
+---
+
 ## Rules (use these when animating)
 
 1. **Pivot = the center of the drawn joint's end cap**, measured from the path, never placed by eye.
@@ -172,6 +209,10 @@ lower lip shape).
 11. **A talking mouth is one connected smile:** the upper lip stays, the lower lip bends down with its
     corners pinned, white teeth fill the opening (no dark gap, no separated lips), the seam line fades
     out, and the chin crease moves with the jaw. Never just stretch the closed lips.
+12. **A big arm raise flows, it doesn't snap:** a small opposite dip first, a slow-in sweep about twice
+    as long as a quick snap (~0.7–0.8 s for ~110°), elbow ~0.08 s and wrist ~0.16 s behind the
+    shoulder so the hand drags, an overshoot that grows toward the tip, two shrinking settle swings,
+    then a slow sway down the chain so the arm never locks.
 
 ### Prompt snippet for Claude
 > Rig the flat character with pivots measured from the artwork: each pivot is the center of the
@@ -189,3 +230,8 @@ lower lip shape).
 > lower lip bends down in the middle (up to ~17% of the mouth width) with its corners pinned to the
 > upper lip, white teeth fill the whole opening with no dark gap, the closed-mouth line fades out, and
 > any chin crease moves down with the jaw. Drive it with √(syllable) at ~4–5 syllables per second.
+> For a big arm raise, never use one stiff swing: dip the shoulder 2–3° the opposite way first, then
+> sweep over ~0.7–0.8 s with `cubic-bezier(0.45, 0, 0.25, 1)`, with the elbow ~0.08 s and the wrist
+> ~0.16 s behind the shoulder so the hand drags on the way up. Overshoot ~4° / 7° / 9° (shoulder /
+> elbow / wrist), settle with two smaller swings ~0.3 s apart, then keep a 1–2° sway running down the
+> chain so the arm never freezes. Lift the palm 2–3° when something appears at the hand.
