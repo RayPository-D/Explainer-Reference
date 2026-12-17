@@ -2,9 +2,8 @@
 
 How to cut up and rig a flat vector character so that joints, hands and head turns still look
 drawn when they move. Unlike the other topics, this one doesn't come from a reference clip. It
-comes from **production corrections** on a real explainer: a 10 s, 1920×1080, 30 fps "How to make a
-Claude Skill" video with the Anemon character (`character.svg`). Each section says what looked wrong,
-why, and what fixed it.
+comes from **production corrections** made while animating a flat vector character. Each section
+says what goes wrong, why, and what fixes it.
 
 The numbers are for a character whose face is about **140 px wide** and whose sleeve (upper arm) is
 about **67 px wide**. Scale them to your own character.
@@ -121,29 +120,32 @@ Each arm made sense on its own, but together they read as "raising a hand in cla
 
 ![Talking mouth: lower lip bends, teeth fill the opening](previews/character-rig-talking-mouth.gif)
 
-**What looked wrong (two rounds):**
+This applies to any flat character whose artwork has only a closed mouth (an upper lip shape and a
+lower lip shape).
 
-1. The drawn closed lips were just **stretched taller and squeezed narrower** in time with the
-   syllables. That reads as wobbling lips, not as talking.
-2. The lower lip was then **moved down as a separate piece**, with a dark mouth and a band of teeth
-   in the gap. Skin showed at the corners and the lips came apart: "not realistic and believable".
+**Two common mistakes:**
 
-**What fixed it:** the mouth stays **one red shape** and opens like a smile.
+1. **Stretching the closed lips** taller and narrower in time with the syllables. That reads as
+   wobbling lips, not as talking.
+2. **Moving the lower lip down as a separate piece**, with a dark mouth and a band of teeth in the
+   gap. Skin shows at the corners and the lips come apart, which doesn't look like a real mouth.
+
+**What works:** the mouth stays **one lip-coloured shape** and opens like a smile.
 
 | Part | What it does |
 |---|---|
 | Upper lip | stays exactly as drawn |
 | Lower lip | **bends** down in the middle; its corners stay **pinned** to the upper lip's corners (weight 1 at the centre, 0 at the corners) |
 | Opening | filled entirely with **white teeth**, from the upper lip's bottom edge to the lower lip's top edge. No dark mouth and no skin gap |
-| Closed-mouth line | fades out over the first ~2.5 px of opening, and back in as the mouth closes |
-| Chin crease | moves down with the jaw (~85% of the lip drop), so the lip never covers it |
+| Closed-mouth line | fades out over the first ~1/3 of the full opening, and back in as the mouth closes |
+| Chin crease (if drawn) | moves down with the jaw (~85% of the lip drop), so the lip never covers it |
 
-- **Subtle:** at most **~7 px** of drop on a **42 px-wide** mouth (~17%).
-- **Syllables:** open and close at ~4.3 per second, with some full closes, and vary the size slowly
+- **Subtle:** the drop peaks at **~17% of the mouth width** (for example 7 px on a 42 px-wide mouth).
+- **Syllables:** open and close at ~4–5 per second, with some full closes, and vary the size slowly
   for louder and softer phrases. Use **√(syllable)** for the opening so mid syllables still read as
   open while the peak stays small.
-- **Tuck the teeth under the lips:** extend the teeth ~1 px under each lip edge, so no skin line can
-  show where they meet.
+- **Tuck the teeth under the lips:** extend the teeth slightly (~2–3% of the mouth width) under each
+  lip edge, so no skin line can show where they meet.
 - **Follow the head turn:** the bent lip and the teeth go through the same 3/4 warp as the other features.
 
 ---
@@ -183,7 +185,7 @@ Each arm made sense on its own, but together they read as "raising a hand in cla
 > foreshorten to 0 at the far edge, the chin swings ~5%, the parting moves ~11%, the near fringe
 > covers the cheek, the outer hair outline stays fixed, and the near glasses arm hides. Make every
 > pose one readable, symmetric gesture, and check all joints at their tightest bend before export.
-> When she talks, keep the mouth one connected smile: the upper lip stays as drawn, the lower lip
-> bends down in the middle (up to ~17% of the mouth width) with its corners pinned to the upper lip,
-> white teeth fill the whole opening with no dark gap, the closed-mouth line fades out, and the chin
-> crease moves down with the jaw. Drive it with √(syllable) at ~4.3 syllables per second.
+> When the character talks, keep the mouth one connected smile: the upper lip stays as drawn, the
+> lower lip bends down in the middle (up to ~17% of the mouth width) with its corners pinned to the
+> upper lip, white teeth fill the whole opening with no dark gap, the closed-mouth line fades out, and
+> any chin crease moves down with the jaw. Drive it with √(syllable) at ~4–5 syllables per second.

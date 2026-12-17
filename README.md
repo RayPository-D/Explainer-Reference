@@ -111,8 +111,8 @@ Full breakdown: [Transition & Pop-Out Logic](Transition%20Pop%20Out%20Logic.md)
 
 ### Character rig (learned in production)
 
-This topic has no reference clip. It collects the corrections made while animating the Anemon
-character for a 10 s explainer, i.e. the things that only show up once your own drawing starts moving.
+This topic has no reference clip. It collects corrections made while animating a flat vector
+character, i.e. the things that only show up once your own drawing starts moving.
 
 - **Joints are measured, not guessed.** Each pivot is the center of the drawn limb's round end cap.
   Pivots placed by eye were 15–25 px off and broke the elbow on the first bend.
@@ -135,16 +135,16 @@ Full breakdown: [Character Rig Logic](Character%20Rig%20Logic.md)
 
 ### Depth layering (learned in production)
 
-Also from production, not a clip: papers orbiting a globe in a 10 s explainer.
+Also from production, not a clip: objects that orbit or pass behind other objects.
 
-![Depth layering: papers orbit and slide behind the globe without popping](previews/depth-layering-orbit.gif)
+![Depth layering: objects orbit and slide behind a central shape without popping](previews/depth-layering-orbit.gif)
 
-- **Never sort by live depth.** Two stacked papers on the same orbit swapped places in one frame when
-  their depths crossed. Each object keeps its paint order from the drawing; depth only decides which
-  side of the globe it is on.
-- **Going behind is a gradual move, not a cut.** The globe's edge sweeps across the paper (a clip that
-  grows with depth) instead of the paper vanishing in one frame.
-- **Thin orbit lines go under everything that rides them,** so they never pop over a passing object.
+- **Never sort by live depth.** Two overlapping objects swap places in one frame when their depths
+  cross. Each object keeps its paint order from the artwork; depth only decides which side of the
+  occluder it is on.
+- **Going behind is a gradual move, not a cut.** The occluder's edge sweeps across the object (a clip
+  that grows with depth) instead of the object vanishing in one frame.
+- **Thin path lines go under everything that rides them,** so they never pop over a passing object.
 
 Full breakdown: [Depth Layering Logic](Depth%20Layering%20Logic.md)
 
