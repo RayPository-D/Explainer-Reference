@@ -80,6 +80,25 @@ Same principle (the head silhouette stays, the features slide), plus the side-vi
 
 ---
 
+## 4. Turning further: when sliding isn't enough (from production)
+
+Sliding the features works for a slight glance. For a real look to the side, on a character with a
+fringe, a flat slide leaves an empty patch of cheek and reads as a mask moving over the head. That
+was the first correction on the Anemon character. A side look needs a **3/4 morph**:
+
+- The features **foreshorten**: full shift on the near side, none at the far face edge, so the far
+  eye and lens get narrower.
+- The **jaw and chin swing** toward the look a little (~5% of the face width). More than that looks
+  distorted.
+- The **hair parting moves** toward the look, and the **near fringe falls over the cheek** to fill
+  the gap.
+- The **outer hair outline doesn't move**, and the near glasses arm hides behind the cheek.
+
+Measured amounts, how to build it, and how to keep the outline fixed:
+[Character Rig Logic § 3](Character%20Rig%20Logic.md#3-34-head-turn-morph-dont-slide).
+
+---
+
 ## Rules (use these when animating)
 
 1. **Keep the head silhouette fixed.** Don't rotate or redraw the skull shape for small turns.
@@ -95,6 +114,9 @@ Same principle (the head silhouette stays, the features slide), plus the side-vi
 7. **Timing:** 0.3–0.4 s per turn, ease-in-out, then hold the pose before the next turn.
 8. **Small arc:** lift the head a few px during the turn and settle it at the end.
 9. **Hair follows late:** loose hair settles 1–2 frames after the face stops.
+10. **Beyond a glance, morph instead of sliding:** foreshorten the features toward the far edge,
+    swing the chin ~5% of the face width, move the parting and let the near fringe cover the cheek,
+    and keep the outer hair outline fixed (see [Character Rig Logic](Character%20Rig%20Logic.md)).
 
 ### Prompt snippet for Claude
 > Animate head turns using 2D feature-sliding: the head silhouette stays fixed, and the eyes,
@@ -103,4 +125,7 @@ Same principle (the head silhouette stays, the features slide), plus the side-vi
 > when turned it bends into a hook pointing the way the face is facing. The ear on the turning
 > side hides, and the opposite ear stays visible. Each turn takes 0.3–0.4 s with smooth
 > ease-in-out, rises a few px on a small arc, then holds. Loose hair settles 1–2 frames after
-> the face.
+> the face. For a full look to the side, don't just slide: foreshorten the features (no shift at
+> the far face edge), swing the chin ~5% of the face width, move the hair parting toward the look
+> and let the near fringe cover the cheek, keep the outer hair outline fixed, and hide the near
+> glasses arm.

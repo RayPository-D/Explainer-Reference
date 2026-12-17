@@ -131,7 +131,10 @@ hips (hip anchor)
 1. **Build limbs as parented chains:** torso → upper arm → forearm → hand → prop, and
    hips → thigh → shin → foot.
 2. **Put each piece's anchor point exactly on its joint** (shoulder, elbow, wrist, hip, knee,
-   ankle) and only rotate it there. Never move a child piece by sliding it.
+   ankle) and only rotate it there. Never move a child piece by sliding it. "Exactly" means
+   measured: the anchor is the center of the drawn limb's round end cap. In production, anchors
+   placed by eye were 15–25 px off and broke the elbow as soon as it bent. Any sleeve or cuff over a
+   joint must be centered on that anchor too. See [Character Rig Logic](Character%20Rig%20Logic.md).
 3. **Animate from the root out:** first the parent rotation (shoulder or hip) for the big
    arc, then the child rotations (elbow or knee, then wrist or ankle) for the bend and the final angle.
 4. **The end of the chain travels furthest.** A 15° wrist turn moves the top of a phone a lot
@@ -150,7 +153,8 @@ hips (hip anchor)
 ### Prompt snippet for Claude
 > Rig each limb as a parented chain with the anchor point on each joint: torso → upper arm
 > (shoulder) → forearm (elbow) → hand (wrist) → held prop, and hips → thigh (hip) → shin
-> (knee) → foot (ankle). Only rotate pieces around their own anchors, so rotating a parent
+> (knee) → foot (ankle). Measure each anchor from the artwork (the center of the limb's round end
+> cap), never estimate it. Only rotate pieces around their own anchors, so rotating a parent
 > carries all its children along the same arc while each child can add its own rotation on top.
 > Props are locked to the hand. Animate the parent rotation first, then the child bends. Moves take
 > ~0.3–0.4 s with ease-in-out. Fast reaches use ~0.2 s ease-out travel plus a ~0.2 s settle.

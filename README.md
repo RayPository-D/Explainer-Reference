@@ -109,6 +109,24 @@ Full breakdown: [Face Angle Logic](face%20angle%20logic.md)
 
 Full breakdown: [Transition & Pop-Out Logic](Transition%20Pop%20Out%20Logic.md)
 
+### Character rig (learned in production)
+
+This topic has no reference clip. It collects the corrections made while animating the Anemon
+character for a 10 s explainer, i.e. the things that only show up once your own drawing starts moving.
+
+- **Joints are measured, not guessed.** Each pivot is the center of the drawn limb's round end cap.
+  Pivots placed by eye were 15–25 px off and broke the elbow on the first bend.
+- **Sleeves are built around the joint.** The cuff's back is a semicircle on the elbow pivot, and
+  its opening is centered on the forearm, only ~5 px wider. The outside of the bend stays round,
+  with no notches, gaps or poking ends.
+- **Hands change shape with the gesture.** A relaxed hanging hand rotated into a wave makes no
+  sense. Swap to an open palm during the fast part of the move, at the drawn hand's size.
+- **A side look is a 3/4 morph, not a slide.** The features foreshorten, the chin swings a little
+  (~5% of the face width), and the near fringe covers the cheek while the outer hair outline stays fixed.
+- **One gesture per pose.** A ta-da uses both arms symmetrically, not one arm up and one arm out.
+
+Full breakdown: [Character Rig Logic](Character%20Rig%20Logic.md)
+
 ## File layout
 
 For every topic `<Name>`:
@@ -118,6 +136,9 @@ For every topic `<Name>`:
 - `<Name> N - frames.png`: every-frame sheets of the key moves (numbers on frames = time in
   hundredths of a second)
 - `previews/*.gif`: short looping cuts of the moments described above
+
+`Character Rig Logic.md` is the exception: it comes from production corrections, not a clip, so it
+has no `.mp4` or frame sheets.
 
 ## How to use
 
@@ -133,7 +154,7 @@ For every topic `<Name>`:
 - Facial acting: blinks, expression changes, lip sync
 - Idle / breathing loops
 - Anticipation and follow-through
-- Hand pose swaps
+- Hand pose library (more shapes beyond the open palm in Character Rig Logic: pointing, thumbs-up, holding)
 - Full-body turnarounds
 - Run, jump and stop
 - Text and UI motion
